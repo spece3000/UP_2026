@@ -5,6 +5,7 @@ const button_next_filt = document.querySelector("#next_filter");
 const button_back_filt = document.querySelector("#back_filter");
 const button_random_filt = document.querySelector("#random_filter");
 const wheel = document.querySelector(".wheel-img");
+const button_catalog = document.querySelector(".wheel-img")
 
 button_next_filt.addEventListener("click", () => {
   if (filter >= 3) {
@@ -40,3 +41,8 @@ function rotate_wheel() {
   currentAngle = -45 + -90 * filter_rotate;
   wheel.style.transform = `rotate(${currentAngle}deg)`;
 }
+
+button_catalog.addEventListener("click", () => {
+  localStorage.setItem("selectedFilter", filter);
+  window.location.href = "catalog.html";
+});

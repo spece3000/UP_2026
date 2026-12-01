@@ -22,6 +22,8 @@
       rel="stylesheet"
     />
   </head>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/modal_profil.js"></script>
   <body>
     <header>
       <a class="logo-contain" href="index.html"
@@ -35,7 +37,7 @@
           <li><a href="service.html">услуги</a></li>
           <li><a href="catalog.html">каталог</a></li>
           <li>
-            <a href="profile.html"
+            <a href="profile.html" id="prof"
               ><img src="img/icons/profile.svg" alt="профиль" class="icon"
             /></a>
           </li>
@@ -43,12 +45,13 @@
       </nav>
     </header>
     <main>
-      <section class="filtr_catalog--sec">
+      <form class="filtr_catalog--sec">
         <label for="inp_chockolate"
           ><input
             class="inp_catalog"
             id="inp_chockolate"
             type="checkbox"
+            name="0"
           />шоколад</label
         >
         <label for="inp_cake"
@@ -56,6 +59,7 @@
             class="inp_catalog"
             id="inp_cake"
             type="checkbox"
+            name="4"
           />торты</label
         >
         <label for="inp_cacao"
@@ -63,6 +67,7 @@
             class="inp_catalog"
             id="inp_cacao"
             type="checkbox"
+            name="3"
           />какао</label
         >
         <label for="inp_candy"
@@ -70,6 +75,7 @@
             class="inp_catalog"
             id="inp_candy"
             type="checkbox"
+            name="1"
           />конфеты</label
         >
         <label for="inp_other"
@@ -77,46 +83,25 @@
             class="inp_catalog"
             id="inp_other"
             type="checkbox"
+            name="2"
           />прочее</label
         >
-      </section>
+      </form>
       <section class="catalog--sec">
         <div class="manipulate_catalog">
           <select class="select--catalog">
-            <option>стандарт</option>
-            <option>по возрастанию</option>
-            <option>по убыванию</option>
+            <option value="normal">стандарт</option>
+            <option value="up_price">по возрастанию</option>
+            <option value="down_price">по убыванию</option>
           </select>
           <div class="pug_buttons">
             <button class="pug_button">1</button>
+            <button class="pug_button">2</button>
+            <button class="pug_button">3</button>
           </div>
         </div>
         <div class="catalog">
-          <div class="product_cart">
-            <img
-              src="img\products\main_image_1.png"
-              alt=""
-              class="img_product--catalog"
-            />
-            <h4 class="product_title--catalog">шоколад не белый от блалаал</h4>
-            <p class="product_price--catalog">1800р.</p>
-            <div class="buttons_product--catalog">
-              <button class="button--catalog">
-                <img
-                  class="img_cart--catalog"
-                  src="img/icons/cart.svg"
-                  alt=""
-                />
-              </button>
-              <button class="button--catalog">
-                <img
-                  class="img_favorit--catalog"
-                  src="img/icons/favourite_false.svg"
-                  alt=""
-                />
-              </button>
-            </div>
-          </div>
+          
         </div>
       </section>
     </main>
@@ -135,7 +120,7 @@
         </ul>
       </nav>
     </footer>
-        <div class="modal_register" id="modal_register">
+    <div class="modal_register" id="modal_register">
       <div class="modal__content">
         <button class="modal__close" aria-label="Закрыть">&times;</button>
         
