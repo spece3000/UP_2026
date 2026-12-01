@@ -133,49 +133,47 @@
     </footer>
     <div class="modal_register" id="modal_register">
       <div class="modal__content">
-        <button class="modal__close" id="closeBtn" aria-label="Закрыть">
-          &times;
-        </button>
-        <h2 class="modal-title">регистрация</h2>
-        <a id="perekl_vhod">или <u>войти?</u></a>
-        <form action="" class="modal_form">
-          <label for="name" class="modal_label"
-            >логин
-            <input type="text" id="name" name="user_name" />
+        <button class="modal__close" aria-label="Закрыть">&times;</button>
+        
+        <div class="modal__header">
+          <h2 class="modal-title">регистрация</h2>
+          <a id="perekl_vhod" class="modal_switch-link">или <u>войти?</u></a>
+        </div>
+
+        <form class="modal_form">
+          <label for="reg-name" class="modal_label">логин
+            <input type="text" id="reg-name" name="user_name" required />
           </label>
-          <label for="email" class="modal_label"
-            >почта
-            <input type="email" id="email" name="user_email" />
+          <label for="reg-email" class="modal_label">почта
+            <input type="email" id="reg-email" name="user_email" required />
           </label>
-          <label for="tel" class="modal_label"
-            >телефон
-            <input type="text" id="tel" name="user_tel" />
+          <label for="reg-tel" class="modal_label">телефон
+            <input type="tel" id="reg-tel" name="user_tel" required />
           </label>
-          <label for="password" class="modal_label"
-            >пароль
-            <input type="password" id="password" name="user_password" />
+          <label for="reg-password" class="modal_label">пароль
+            <input type="password" id="reg-password" name="user_password" required />
           </label>
-          <button class="modal_button">зарегистрироваться</button>
+          <button type="submit" class="modal_button">зарегистрироваться</button>
         </form>
       </div>
     </div>
     <div class="modal_vhod" id="modal_vhod">
       <div class="modal__content">
-        <button class="modal__close" id="closeBtn" aria-label="Закрыть">
-          &times;
-        </button>
-        <h2 class="modal-title">войти</h2>
-        <a id="perekl_register">у вас нет <u>аккаунта?</u></a>
-        <form action="">
-          <label for="who" class="modal_label"
-            >телефон или почта
-            <input type="text" id="who" name="user_data" />
+        <button class="modal__close" aria-label="Закрыть">&times;</button>
+        
+        <div class="modal__header">
+          <h2 class="modal-title">войти</h2>
+          <a id="perekl_register" class="modal_switch-link">у вас нет <u>аккаунта?</u></a>
+        </div>
+
+        <form class="modal_form">
+          <label for="log-data" class="modal_label">телефон или почта
+            <input type="text" id="log-data" name="user_data" required />
           </label>
-          <label for="password" class="modal_label"
-            >пароль
-            <input type="password" id="password" name="user_password" />
+          <label for="log-password" class="modal_label">пароль
+            <input type="password" id="log-password" name="user_password" required />
           </label>
-          <button class="modal_button">войти</button>
+          <button type="submit" class="modal_button">войти</button>
         </form>
       </div>
     </div>

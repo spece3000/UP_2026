@@ -1,36 +1,40 @@
 const modal_r = document.getElementById("modal_register");
 const modal_v = document.getElementById("modal_vhod");
 const openBtn = document.getElementById("prof");
-const closeBtn = document.getElementById("closeBtn");
 const butt_vhod = document.getElementById("perekl_vhod");
 const butt_register = document.getElementById("perekl_register");
 
-function openModal() {
-  modal_r.classList.add("is-open");
-}
+const closeBtns = document.querySelectorAll(".modal__close");
 
-function closeModal() {
+function closeAllModals() {
   modal_r.classList.remove("is-open");
   modal_v.classList.remove("is-open");
 }
 
-butt_vhod.addEventListener("click", () => {
+openBtn.addEventListener("click", () => {
+  modal_r.classList.add("is-open");
+});
+
+closeBtns.forEach((btn) => {
+  btn.addEventListener("click", closeAllModals);
+});
+
+butt_vhod.addEventListener("click", (e) => {
+  e.preventDefault();
   modal_r.classList.remove("is-open");
   modal_v.classList.add("is-open");
 });
 
-butt_register.addEventListener("click", () => {
-  modal_r.classList.add("is-open");
+butt_register.addEventListener("click", (e) => {
+  e.preventDefault();
   modal_v.classList.remove("is-open");
+  modal_r.classList.add("is-open");
 });
 
-openBtn.addEventListener("click", openModal);
-closeBtn.addEventListener("click", closeModal);
-
 modal_r.addEventListener("click", (e) => {
-  if (e.target === modal_r) closeModal();
+  if (e.target === modal_r) closeAllModals();
 });
 
 modal_v.addEventListener("click", (e) => {
-  if (e.target === modal_v) closeModal();
+  if (e.target === modal_v) closeAllModals();
 });

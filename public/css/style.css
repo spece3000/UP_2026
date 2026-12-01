@@ -744,6 +744,111 @@ label {
   cursor: pointer;
 }
 
+.modal_register,
+.modal_vhod {
+  z-index: 1000;
+}
+
+.modal__content {
+  background-color: #f5e6d3;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 450px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal__close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 35px;
+  color: #593630;
+  cursor: pointer;
+  border-radius: 50%;
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+
+.modal__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.modal-title {
+  font-family: "Great Vibes", cursive;
+  color: #593630;
+  font-size: clamp(45px, 6vw, 70px);
+  margin: 0;
+  line-height: 1;
+}
+
+.modal_switch-link {
+  font-family: "Great Vibes", cursive;
+  color: #593630;
+  font-size: clamp(20px, 3vw, 28px);
+  cursor: pointer;
+  margin-top: 5px;
+  text-decoration: none;
+}
+
+.modal_switch-link u {
+  text-underline-offset: 3px;
+}
+
+.modal_form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal_label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: "Oswald", sans-serif;
+  font-size: 20px;
+  color: #000;
+}
+
+.modal_label input {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  font-size: 18px;
+  font-family: "Oswald", sans-serif;
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+.modal_button {
+  background-color: #8c6354;
+  color: #ffeebf;
+  font-family: "Roboto Slab", serif;
+  font-size: clamp(20px, 2.5vw, 24px);
+  border: none;
+  border-radius: 5px;
+  padding: 12px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  height: auto;
+  border-radius: 5px; 
+}
+
 @media (max-width: 970px) {
   .cart_services--button {
     width: 100%;
