@@ -14,7 +14,6 @@ if (savedFilter !== null) {
     if (checkbox) {
         checkbox.checked = true;
     }
-    menu_change();
     localStorage.removeItem('selectedFilter');
 }
 
@@ -64,7 +63,7 @@ async function menu_change() {
 }
 
 function sort_new(p) {
-    shop_div.innerHTML += `<div class="product_cart" price="${p.ProductPrice}">
+    shop_div.innerHTML += `<div class="product_cart" price="${p.ProductPrice}" onclick="openProduct(${p.ProductId})">
                                 <img
                                 src="${p.ProductImage}"
                                 alt="${p.ProductName}"
@@ -73,14 +72,14 @@ function sort_new(p) {
                                 <h4 class="product_title--catalog">${p.ProductName}</h4>
                                 <p class="product_price--catalog">${p.ProductPrice}р.</p>
                                 <div class="buttons_product--catalog">
-                                <button class="button--catalog" onclick="addToCart(${p.ProductId})">
+                                <button class="button--catalog" onclick="event.stopPropagation(); addToCart(${p.ProductId})">
                                     <img
                                     class="img_cart--catalog"
                                     src="img/icons/cart.svg"
                                     alt=""
                                     />
                                 </button>
-                                <button class="button--catalog" onclick="addToFavorites(${p.ProductId})">
+                                <button class="button--catalog" onclick="event.stopPropagation(); addToFavorites(${p.ProductId})">
                                     <img
                                     class="img_favorit--catalog"
                                     src="img/icons/favourite_false.svg"
@@ -89,6 +88,10 @@ function sort_new(p) {
                                 </button>
                                 </div>
                             </div>`;
+}
+
+function openProduct(id) {
+    window.location.href = `product.html?id=${id}`;
 }
 
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MILKFACTORY - главная</title>
+    <title>MILKFACTORY - товар</title>
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,22 +21,23 @@
       href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap"
       rel="stylesheet"
     />
+    <script defer src="js/product.js"></script>
+    <script defer src="js/modal_profil.js"></script>
   </head>
-  <script defer src="js/modal_profil.js"></script>
   <body>
     <header>
       <a class="logo-contain" href="index.html"
         ><img src="img/logo.png" alt="логотип" class="logo"
       /></a>
-      <a class="back-contain" href="index.html"
-        ><img src="img/icons/factory.svg" alt="логотип" class="back"
+      <a class="back-contain" href="catalog.html"
+        ><img src="img/icons/factory.svg" alt="назад" class="back"
       /></a>
       <nav>
         <ul>
           <li><a href="service.html">услуги</a></li>
           <li><a href="catalog.html">каталог</a></li>
           <li>
-            <a href="profile.html"
+            <a id="prof"
               ><img src="img/icons/profile.svg" alt="профиль" class="icon"
             /></a>
           </li>
@@ -49,17 +50,17 @@
           <div class="secondary_images--product">
             <img
               class="secondary_image--product"
-              src="img/products/secondary-image_1-1.png"
+              src="img/products/main_image_1.png"
               alt="шоколад"
             />
             <img
               class="secondary_image--product"
-              src="img/products/secondary-image_1-2.png"
+              src="img/products/main_image_1.png"
               alt="шоколад"
             />
             <img
               class="secondary_image--product"
-              src="img/products/secondary-image_1-3.png"
+              src="img/products/main_image_1.png"
               alt="шоколад"
             />
           </div>
@@ -70,21 +71,12 @@
           />
         </div>
         <div class="product_descripthion">
-          <h3 class="title_product">
-            Шоколад Bon Tasty gourmet молочный 40%, 250 г
-          </h3>
+          <h3 class="title_product">Загрузка...</h3>
           <div class="product_price--div">
-            <p class="product_price">465руб.</p>
+            <p class="product_price">—</p>
             <p class="product_qantity">поштучно</p>
           </div>
-          <p class="product_text">
-            Натуральный молочный шоколад премиальной серии в форме удобных
-            капель (дропсов) — классический кондитерский ингредиент с повышенным
-            содержанием какао 40%, выразительным сливочно-карамельным профилем и
-            глубоким шоколадным вкусом. Универсален в работе: отлично подходит
-            для приготовления муссов, кремов, начинок, а также для создания
-            цельных шоколадных плиток и фигурного декора.
-          </p>
+          <p class="product_text">Загрузка описания...</p>
           <div class="product_div--buttons">
             <button class="button_buy--product">
               в корзину<img
@@ -119,7 +111,7 @@
         </ul>
       </nav>
     </footer>
-        <div class="modal_register" id="modal_register">
+    <div class="modal_register" id="modal_register">
       <div class="modal__content">
         <button class="modal__close" aria-label="Закрыть">&times;</button>
         
@@ -127,7 +119,7 @@
           <h2 class="modal-title">регистрация</h2>
           <a id="perekl_vhod" class="modal_switch-link">или <u>войти?</u></a>
         </div>
-
+        <p class="modal_error" style="color: #a55b5b; font-family: 'Oswald', sans-serif; font-size: 16px; display: none;"></p>
         <form class="modal_form">
           <label for="reg-name" class="modal_label">логин
             <input type="text" id="reg-name" name="user_name" required />
@@ -153,7 +145,7 @@
           <h2 class="modal-title">войти</h2>
           <a id="perekl_register" class="modal_switch-link">у вас нет <u>аккаунта?</u></a>
         </div>
-
+        <p class="modal_error" style="color: #a55b5b; font-family: 'Oswald', sans-serif; font-size: 16px; display: none;"></p>
         <form class="modal_form">
           <label for="log-data" class="modal_label">телефон или почта
             <input type="text" id="log-data" name="user_data" required />

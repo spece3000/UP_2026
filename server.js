@@ -2,13 +2,19 @@ import express from "express";
 import sqlite3 from "sqlite3";
 import { open } from "sqlite";
 import bcrypt from 'bcrypt';
+import jwt from "jsonwebtoken";
+
+const JWT_SECRET = "change-me-to-a-long-random-string";
+const JWT_EXPIRES = "1d";
 
 const app = express();
 app.use(express.json());
 app.use(express.static("public", {
-    maxAge: "1h",
-    etag: true,
-    lastModified: true,
+    etag: false,
+    lastModified: false,
+    setHeaders: (res) => {
+        res.setHeader("Cache-Control", "no-store");
+    },
 }));
 
 let db;
@@ -91,6 +97,19 @@ async function initDB() {
 }
 initDB();
 
+function auth(req, res, next) {
+    const header = req.headers.authorization;
+    if (!header || !header.startsWith("Bearer ")) {
+        return res.status(401).json({ message: "Нет токена" });
+    }
+    const token = header.slice(7);
+    try {
+        req.user = jwt.verify(token, JWT_SECRET);
+        next();
+    } catch {
+        res.status(401).json({ message: "Токен недействителен" });
+    }
+}
 
 app.post("/menu", async function(req, res) {
     const { sort, pag, filter } = req.body;
@@ -122,6 +141,110 @@ app.post("/menu", async function(req, res) {
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Ошибка базы данных" });
+    }
+});
+
+app.get("/product/:id", async function (req, res) {
+    try {
+        const product = await db.get(
+            `SELECT ProductId, ProductName, ProductPrice, ProductFilt, ProductImage, ProductDescription
+             FROM products WHERE ProductId = ?`,
+            [req.params.id]
+        );
+        if (!product) return res.status(404).json({ message: "Товар не найден" });
+        res.json(product);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка базы данных" });
+    }
+});
+
+app.post("/register", async (req, res) => {
+    const { user_name, user_email, user_tel, user_password } = req.body;
+
+    if (!user_name || !user_email || !user_tel || !user_password) {
+        return res.status(400).json({ message: "Заполните все поля" });
+    }
+    if (user_password.length < 6) {
+        return res.status(400).json({ message: "Пароль слишком короткий (мин. 6)" });
+    }
+
+    try {
+        const hash = await bcrypt.hash(user_password, 10);
+        const result = await db.run(
+            `INSERT INTO users (UserName, UserPhone, UserEmail, PasswordHash)
+             VALUES (?, ?, ?, ?)`,
+            [user_name, user_tel, user_email, hash]
+        );
+
+        const token = jwt.sign(
+            { id: result.lastID, name: user_name },
+            JWT_SECRET,
+            { expiresIn: JWT_EXPIRES }
+        );
+
+        res.status(201).json({
+            token,
+            user: { id: result.lastID, name: user_name, email: user_email }
+        });
+    } catch (err) {
+        if (String(err.message).includes("UNIQUE")) {
+            return res.status(409).json({ message: "Логин или почта уже заняты" });
+        }
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.post("/login", async (req, res) => {
+    const { user_data, user_password } = req.body;
+
+    if (!user_data || !user_password) {
+        return res.status(400).json({ message: "Заполните все поля" });
+    }
+
+    try {
+        const user = await db.get(
+            `SELECT * FROM users WHERE UserEmail = ? OR UserPhone = ?`,
+            [user_data, user_data]
+        );
+        if (!user) return res.status(401).json({ message: "Неверные данные" });
+
+        const ok = await bcrypt.compare(user_password, user.PasswordHash);
+        if (!ok) return res.status(401).json({ message: "Неверные данные" });
+
+        const token = jwt.sign(
+            { id: user.UserId, name: user.UserName },
+            JWT_SECRET,
+            { expiresIn: JWT_EXPIRES }
+        );
+
+        res.json({
+            token,
+            user: {
+                id: user.UserId,
+                name: user.UserName,
+                phone: user.UserPhone,
+                email: user.UserEmail
+            }
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.get("/me", auth, async (req, res) => {
+    try {
+        const user = await db.get(
+            `SELECT UserId, UserName, UserPhone, UserEmail FROM users WHERE UserId = ?`,
+            [req.user.id]
+        );
+        if (!user) return res.status(404).json({ message: "Пользователь не найден" });
+        res.json(user);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
     }
 });
 
