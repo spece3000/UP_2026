@@ -93,6 +93,21 @@ async function initDB() {
                     ('шоколад не белый от блалаал', 1900, '1', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба')
             `);
         }
+        const ServiceCount = await db.get("SELECT COUNT(*) as count FROM services");
+        if (ServiceCount.count === 0) {
+            await db.run(`
+                INSERT INTO services (ServiceName, ServiceDescription, ServiceImage, ServicePrice, ServiceDateStart, ServiceDateEnd) 
+                VALUES 
+                    ('ЗОЛОТЫЕ БИЛЕТЫ', "В рамках промо-кампании MILKFACTORY выпустила ограниченную серию
+                    плиток, в пять обёрток которых вложены золотые билеты. Обладатели
+                    билетов получают приглашение на закрытую экскурсию по фабрике с
+                    осмотром производственных линий и дегустацией", 'img/services/service1.png', 0, '18.11.26 12:00', '25.12.26 20:00'),
+                    ('ЗОЛОТЫЕ БИЛЕТЫ', "В рамках промо-кампании MILKFACTORY выпустила ограниченную серию
+                    плиток, в пять обёрток которых вложены золотые билеты. Обладатели
+                    билетов получают приглашение на закрытую экскурсию по фабрике с
+                    осмотром производственных линий и дегустацией", 'img/services/service1.png', 1, '18.11.26 12:00', '25.12.26 20:00')
+            `);
+        }
     console.log("База данных SQLite готова!");
 }
 initDB();
@@ -245,6 +260,22 @@ app.get("/me", auth, async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.get("/service", async function (req, res) {
+    try {
+        const service = await db.all(
+            `SELECT ServiceId, ServiceName, ServicePrice, ServiceDateStart, ServiceDateEnd, ServiceImage, ServiceDescription
+             FROM services`,
+        );
+        if (service.length === 0) {
+            return res.status(404).json({ message: "сервисы не найдены" });
+        }
+        res.json(service);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка базы данных" });
     }
 });
 

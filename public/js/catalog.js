@@ -40,6 +40,7 @@ pagination.forEach((btn, i) => {
 });
 
 async function menu_change() {
+    updatePaginationUI()
     try {
         let response = await fetch(`/menu`, {
             method: 'POST',
@@ -94,5 +95,10 @@ function openProduct(id) {
     window.location.href = `product.html?id=${id}`;
 }
 
+function updatePaginationUI() {
+    pagination.forEach((btn, i) => {
+        btn.classList.toggle('active', i + 1 === options.pag);
+    });
+}
 
 menu_change();
