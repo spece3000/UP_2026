@@ -279,6 +279,62 @@ app.get("/service", async function (req, res) {
     }
 });
 
+app.post("/cart", auth, async (req, res) => {
+    const { productId } = req.body;
+    if (!productId) return res.status(400).json({ message: "Нет ID товара" });
+
+    try {
+        const product = await db.get("SELECT ProductPrice FROM products WHERE ProductId = ?", [productId]);
+        if (!product) return res.status(404).json({ message: "Товар не найден" });
+
+        await db.run(`
+            INSERT INTO CartItems (UserId, ProductId, QuantityCart, UnitPriceCart)
+            VALUES (?, ?, 1, ?)
+            ON CONFLICT(UserId, ProductId) DO UPDATE SET QuantityCart = QuantityCart + 1
+        `, [req.user.id, productId, product.ProductPrice]);
+
+        res.json({ message: "Добавлено в корзину" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.get("/cart", auth, async (req, res) => {
+    try {
+        const items = await db.all(`
+            SELECT c.CartId, c.ProductId, c.QuantityCart, c.UnitPriceCart, p.ProductName, p.ProductImage
+            FROM CartItems c
+            JOIN products p ON c.ProductId = p.ProductId
+            WHERE c.UserId = ?
+        `, [req.user.id]);
+        res.json(items);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.delete("/cart/:id", auth, async (req, res) => {
+    try {
+        await db.run("DELETE FROM CartItems WHERE CartId = ? AND UserId = ?", [req.params.id, req.user.id]);
+        res.json({ message: "Удалено" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.delete("/cart/clear", auth, async (req, res) => {
+    try {
+        await db.run("DELETE FROM CartItems WHERE UserId = ?", [req.user.id]);
+        res.json({ message: "Корзина очищена" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
 app.listen(3000, () => {
     console.log('Сервер запущен на http://localhost:3000');
 });

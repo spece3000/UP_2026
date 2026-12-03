@@ -167,3 +167,39 @@ logForm?.addEventListener("submit", async (e) => {
         }
     } catch {}
 })();
+
+async function addToCart(productId) {
+    const token = getToken();
+    if (!token) {
+        if (confirm("Для добавления в корзину нужно войти. Войти сейчас?")) {
+            const profBtn = document.getElementById("prof");
+            if (profBtn) profBtn.click();
+            else window.location.href = 'index.html';
+        }
+        return;
+    }
+
+    try {
+        const res = await fetch('/cart', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ productId })
+        });
+        
+        if (res.ok) {
+            alert("Товар добавлен в корзину!");
+        } else if (res.status === 401) {
+            clearToken();
+            alert("Сессия истекла, войдите заново.");
+        } else {
+            const data = await res.json();
+            alert(data.message || "Ошибка добавления");
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Ошибка сети. Попробуйте позже.");
+    }
+}
