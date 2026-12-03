@@ -90,7 +90,8 @@ async function initDB() {
                 VALUES 
                     ('шоколад не белый от блалаал', 1800, '0', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба'),
                     ('шоколад не белый от блалаал', 1700, '0', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба'),
-                    ('шоколад не белый от блалаал', 1900, '1', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба')
+                    ('шоколад не белый от блалаал', 1900, '1', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба'),
+                    ('шоколад не белый от блалаал', 1700, '2', 'img/products/main_image_1.png', 'блалабалбаабалбалаблаблаблаблаблабалбалаблаба')
             `);
         }
         const ServiceCount = await db.get("SELECT COUNT(*) as count FROM services");
@@ -263,6 +264,48 @@ app.get("/me", auth, async (req, res) => {
     }
 });
 
+app.put("/me", auth, async (req, res) => {
+    const { user_name, user_email, user_tel } = req.body;
+    if (!user_name || !user_email || !user_tel) {
+        return res.status(400).json({ message: "Заполните все поля" });
+    }
+
+    try {
+        await db.run(
+            `UPDATE users SET UserName = ?, UserEmail = ?, UserPhone = ? WHERE UserId = ?`,
+            [user_name, user_email, user_tel, req.user.id]
+        );
+
+        const token = jwt.sign(
+            { id: req.user.id, name: user_name },
+            JWT_SECRET,
+            { expiresIn: JWT_EXPIRES }
+        );
+
+        res.json({ 
+            message: "Профиль обновлен", 
+            token, 
+            user: { id: req.user.id, name: user_name, email: user_email, phone: user_tel } 
+        });
+    } catch (err) {
+        if (String(err.message).includes("UNIQUE")) {
+            return res.status(409).json({ message: "Логин или почта уже заняты" });
+        }
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.delete("/me", auth, async (req, res) => {
+    try {
+        await db.run(`DELETE FROM users WHERE UserId = ?`, [req.user.id]);
+        res.json({ message: "Профиль удален" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
 app.get("/service", async function (req, res) {
     try {
         const service = await db.all(
@@ -315,6 +358,16 @@ app.get("/cart", auth, async (req, res) => {
     }
 });
 
+app.delete("/cart/clear", auth, async (req, res) => {
+    try {
+        await db.run("DELETE FROM CartItems WHERE UserId = ?", [req.user.id]);
+        res.json({ message: "Корзина очищена" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
 app.delete("/cart/:id", auth, async (req, res) => {
     try {
         await db.run("DELETE FROM CartItems WHERE CartId = ? AND UserId = ?", [req.params.id, req.user.id]);
@@ -325,10 +378,70 @@ app.delete("/cart/:id", auth, async (req, res) => {
     }
 });
 
-app.delete("/cart/clear", auth, async (req, res) => {
+app.get("/favorites", auth, async (req, res) => {
     try {
-        await db.run("DELETE FROM CartItems WHERE UserId = ?", [req.user.id]);
-        res.json({ message: "Корзина очищена" });
+        const items = await db.all(`
+            SELECT p.ProductId, p.ProductName, p.ProductPrice, p.ProductImage
+            FROM FavoritesItems f
+            JOIN products p ON f.ProductId = p.ProductId
+            WHERE f.UserId = ?
+        `, [req.user.id]);
+        res.json(items);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.post("/favorites", auth, async (req, res) => {
+    const { productId } = req.body;
+    if (!productId) return res.status(400).json({ message: "Нет ID" });
+
+    try {
+        const existing = await db.get("SELECT * FROM FavoritesItems WHERE UserId = ? AND ProductId = ?", [req.user.id, productId]);
+        
+        if (existing) {
+            await db.run("DELETE FROM FavoritesItems WHERE UserId = ? AND ProductId = ?", [req.user.id, productId]);
+            res.json({ status: "removed" });
+        } else {
+            await db.run("INSERT INTO FavoritesItems (UserId, ProductId) VALUES (?, ?)", [req.user.id, productId]);
+            res.json({ status: "added" });
+        }
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.get("/services/bookings", auth, async (req, res) => {
+    try {
+        const items = await db.all(`
+            SELECT s.ServiceId, s.ServiceName, s.ServiceDateStart, s.ServiceDateEnd, s.ServiceImage
+            FROM ServiceItems si
+            JOIN services s ON si.ServiceId = s.ServiceId
+            WHERE si.UserId = ?
+        `, [req.user.id]);
+        res.json(items);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Ошибка сервера" });
+    }
+});
+
+app.post("/services/book", auth, async (req, res) => {
+    const { serviceId } = req.body;
+    if (!serviceId) return res.status(400).json({ message: "Нет ID" });
+
+    try {
+        const existing = await db.get("SELECT * FROM ServiceItems WHERE UserId = ? AND ServiceId = ?", [req.user.id, serviceId]);
+        
+        if (existing) {
+            await db.run("DELETE FROM ServiceItems WHERE UserId = ? AND ServiceId = ?", [req.user.id, serviceId]);
+            res.json({ status: "removed" });
+        } else {
+            await db.run("INSERT INTO ServiceItems (UserId, ServiceId) VALUES (?, ?)", [req.user.id, serviceId]);
+            res.json({ status: "added" });
+        }
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: "Ошибка сервера" });

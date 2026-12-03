@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MILKFACTORY - главная</title>
+    <title>MILKFACTORY - личный кабинет</title>
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,11 +27,12 @@
             </ul>
         </nav>
     </header>
+    
     <main>
         <section class="description_user--sec">
             <div class="description_user--div">
                 <div class="visul_part">
-                    <h2 class="user_title">никнейм</h2>
+                    <h2 class="user_title">загрузка...</h2>
                     <div class="buttons_change-profiles">
                         <button class="exit_user--button">выйти</button>
                         <button class="delete_user--button">удалить</button>
@@ -39,12 +40,13 @@
                     </div>
                 </div>
                 <div class="main_part">
-                    <p class="user_info tel">телефон: 89010870363</p>
-                    <p class="user_info mail">почта: email@emaul.ru</p>
+                    <p class="user_info tel">телефон: ...</p>
+                    <p class="user_info mail">почта: ...</p>
                 </div>
             </div>
             <button class="view_orders--button">просмотреть записи</button>
         </section>
+        
         <section class="favorites_user--sec">
             <button class="favorites--button"><img src="img/icons/arrow_2.svg" alt="назад"></button>
             <div class="favorites-div">
@@ -54,28 +56,22 @@
                     <button class="button--catalog_tel reverse"><img src="img/icons/arrow_2.svg" alt=""></button>
                 </div>
                 <div class="favorites-div--main">
-                    <div class="product_cart">
-                        <img src="img\products\main_image_1.png" alt="" class="img_product--catalog">
-                        <h4 class="product_title--catalog">шоколад не белый от блалаал</h4>
-                        <p class="product_price--catalog">1800р.</p>
-                        <div class="buttons_product--catalog">
-                            <button class="button--catalog"><img class="img_cart--catalog" src="img/icons/cart.svg" alt=""></button>
-                            <button class="button--catalog"><img class="img_favorit--catalog" src="img/icons/favourite_true.svg" alt=""></button>
-                        </div>
-                    </div>
+
                 </div>
             </div>
             <button class="favorites--button reverse"><img src="img/icons/arrow_2.svg" alt="вперед"></button>
         </section>
+        
         <section class="basket_user--sec">
             <div class="basket"></div>
             <div class="change_basket">
                 <button class="clear_basket">очистить</button>
-                <p class="price_basket">465руб.</p>
+                <p class="price_basket">0руб.</p>
                 <button class="buy_basket">купить</button>
             </div>
         </section>
     </main>
+
     <footer>
         <nav>
             <ul>
@@ -87,5 +83,55 @@
             </ul>
         </nav>
     </footer>
+
+    <div class="modal_edit" id="modal_edit">
+        <div class="modal__content">
+            <button class="modal__close" onclick="document.getElementById('modal_edit').classList.remove('is-open')" aria-label="Закрыть">&times;</button>
+            <div class="modal__header">
+                <h2 class="modal-title">изменить</h2>
+            </div>
+            <p class="modal_error" id="edit_error" style="color: #a55b5b; font-family: 'Oswald', sans-serif; font-size: 16px; display: none;"></p>
+            <form class="modal_form" id="edit_form">
+                <label for="edit-name" class="modal_label">логин
+                    <input type="text" id="edit-name" name="user_name" required />
+                </label>
+                <label for="edit-email" class="modal_label">почта
+                    <input type="email" id="edit-email" name="user_email" required />
+                </label>
+                <label for="edit-tel" class="modal_label">телефон
+                    <input type="tel" id="edit-tel" name="user_tel" required />
+                </label>
+                <button type="submit" class="modal_button">сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal_checkout" id="modal_checkout">
+        <div class="modal__content">
+            <button class="modal__close" onclick="document.getElementById('modal_checkout').classList.remove('is-open')" aria-label="Закрыть">&times;</button>
+            <div class="modal__header">
+                <h2 class="modal-title">доставка</h2>
+            </div>
+            <form class="modal_form" id="checkout_form">
+                <label for="delivery-address" class="modal_label">адрес доставки
+                    <input type="text" id="delivery-address" name="address" placeholder="ул. Пушкина, д. 1, кв. 2" required />
+                </label>
+                <label for="delivery-phone" class="modal_label">телефон получателя
+                    <input type="tel" id="delivery-phone" name="phone" placeholder="+7..." required />
+                </label>
+                <button type="submit" class="modal_button">доставить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal_orders" id="modal_orders">
+        <div class="modal__content">
+            <button class="modal__close" onclick="document.getElementById('modal_orders').classList.remove('is-open')" aria-label="Закрыть">&times;</button>
+            <div class="modal__header">
+                <h2 class="modal-title">ваши записи</h2>
+            </div>
+            <div class="orders_list" id="orders_list" style="width: 100%; display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+    </div>
 </body>
 </html>
