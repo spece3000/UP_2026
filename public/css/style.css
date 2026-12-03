@@ -122,6 +122,11 @@ button {
   font-size: 30px;
   font-family: "Roboto Slab", serif;
   position: relative;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  background-color: #755043;
 }
 
 .offer-button {
@@ -133,6 +138,16 @@ button {
   font-size: clamp(20px, 4vw, 60px);
   font-family: "Roboto Slab", serif;
   transform: rotate(-10deg);
+}
+
+.offer-button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 15px rgba(140, 99, 84, 0.4);
+}
+
+.offer-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 6px rgba(140, 99, 84, 0.3);
 }
 
 .offer--img {
@@ -384,6 +399,7 @@ button {
   font-size: clamp(15px, 2vw, 25px);
   font-family: "Oswald", sans-serif;
   text-align: justify;
+  word-break: break-all;
 }
 
 .button_buy--product {
@@ -479,6 +495,7 @@ label {
   grid-template-columns: repeat(5, 1fr);
   grid-template-rows: 2;
   justify-items: center;
+  gap: 5px;
 }
 
 .product_cart {
@@ -586,7 +603,7 @@ label {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 
 .user_title {
@@ -956,6 +973,30 @@ label {
 .button--catalog_tel:disabled {
     opacity: 0.35;
     cursor: default;
+}
+
+.modal__close:hover{
+  background-color: rgba(0, 0, 0, 0);
+}
+
+.pug_button:hover{
+  background-color: #ffdaab;
+}
+
+.delete_user--button:hover{
+  background-color: #8f4545;
+}
+
+.exit_user--button:hover{
+  background-color: #8f4545;
+}
+
+.clear_basket:hover{
+  background-color: #8f4545;
+}
+
+.basket_remove:hover{
+  background-color: rgba(0, 0, 0, 0);
 }
 
 @media (max-width: 970px) {

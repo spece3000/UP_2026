@@ -5,7 +5,8 @@ const button_next_filt = document.querySelector("#next_filter");
 const button_back_filt = document.querySelector("#back_filter");
 const button_random_filt = document.querySelector("#random_filter");
 const wheel = document.querySelector(".wheel-img");
-const button_catalog = document.querySelector(".wheel-img")
+const button_catalog = document.querySelector(".wheel-img");
+const butt_offer = document.querySelector(".offer-button");
 
 button_next_filt.addEventListener("click", () => {
   if (filter >= 3) {
@@ -35,6 +36,10 @@ button_random_filt.addEventListener("click", () => {
   }
   filter_rotate += 1;
   rotate_wheel();
+});
+
+butt_offer.addEventListener("click", () => {
+  window.location.href = "product.html?id=5"
 });
 
 function rotate_wheel() {
